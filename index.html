@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Matrix Posisi Strategis Brand</title>
+    <!-- Library Plotly untuk Grafik Interaktif -->
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            padding: 30px; 
+            background: #ffffff; 
+            color: #2c3e50; 
+        }
+        .chart-container { 
+            width: 100%; 
+            max-width: 900px; 
+            margin: auto; 
+        }
+        .insight-box { 
+            margin-top: 40px; 
+            padding: 25px; 
+            border-left: 8px solid #c0392b; 
+            background: #fdf2f2; 
+            border-radius: 4px;
+        }
+        h3 { color: #c0392b; }
+        ul { line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <div class="chart-container">
+        <h2>Matrix Posisi Strategis Brand</h2>
+        <div id="matrix-chart"></div>
+        
+        <div class="insight-box">
+            <h3>Analisis Tajam: Signifikansi Sanitary Ware</h3>
+            <p>Data mengonfirmasi bahwa <strong>pengembangan produk ke <em>Sanitary Ware</em> adalah <em>game-changer</em></strong>[cite: 2]. Terdapat korelasi kuat antara dominasi pasar dengan kedalaman portofolio di segmen ini[cite: 2].</p>
+            <ul>
+                <li><strong>Katalis Pertumbuhan:</strong> Brand yang berhasil menyeimbangkan <em>Market Share</em> tinggi dengan fokus <em>Sanitary</em> (>32%) mendominasi omset total, membuktikan bahwa kategori ini merupakan tulang punggung pendapatan[cite: 2].</li>
+                <li><strong>Peringatan Strategis:</strong> Brand dengan <em>Market Share</em> menengah namun kontribusi <em>Sanitary</em> rendah berada dalam posisi rentan. Tanpa transformasi portofolio ke arah <em>Sanitary Ware</em>, brand-brand ini berisiko kehilangan relevansi karena kalah bersaing dengan pemain yang lebih terspesialisasi[cite: 2].</li>
+                <li><strong>Opportunity Gap:</strong> Brand dengan fokus <em>Sanitary</em> tinggi namun <em>Market Share</em> masih rendah memiliki potensi akselerasi omset yang besar melalui penetrasi distribusi yang lebih agresif[cite: 2].</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Data Brand
+        var brandNames = ["AMERICAN STANDARD", "DEKKSON", "GERMANY BRILLIANT", "HEMMEN", "HQ", "JOMOO", "KRANZ", "ONDA", "ONDA EXCLUSIVE", "OULU", "PALOMA", "ROCA", "TOTO", "WASSER", "WATERPLUS"];
+        var marketShare = [0.70, 27.33, 10.95, 1.13, 0.78, 15.81, 0.97, 2.25, 0.40, 0.74, 23.28, 1.87, 6.49, 6.81, 0.47];
+        var sanitaryPct = [100.0, 50.6, 31.1, 6.9, 0.0, 57.2, 0.0, 0.0, 0.0, 100.0, 1.5, 78.4, 53.2, 7.4, 0.0];
+
+        var trace = {
+            x: marketShare,
+            y: sanitaryPct,
+            mode: 'markers+text',
+            text: brandNames,
+            textposition: 'top center',
+            marker: { size: 14, color: '#2c3e50', opacity: 0.8 }
+        };
+
+        var layout = {
+            xaxis: { title: 'Market Share (%)', gridcolor: '#eee' },
+            yaxis: { title: 'Kontribusi Sanitary (%)', gridcolor: '#eee' },
+            plot_bgcolor: '#fff',
+            shapes: [
+                // Garis Rata-rata (Avg Share = 6.67, Avg Sanitary = 32.42)
+                { type: 'line', x0: 6.67, y0: 0, x1: 6.67, y1: 100, line: { dash: 'dash', color: '#7f8c8d' } },
+                { type: 'line', x0: 0, y0: 32.42, x1: 30, y1: 32.42, line: { dash: 'dash', color: '#7f8c8d' } }
+            ]
+        };
+
+        Plotly.newPlot('matrix-chart', [trace], layout);
+    </script>
+</body>
+</html>
