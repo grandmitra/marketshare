@@ -399,3 +399,318 @@
     </script>
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SOP Pelaporan Konsinyasi</title>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --secondary: #2563eb;
+            --accent: #16a34a;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text-main: #0f172a;
+            --text-sub: #475569;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        /* Mobile Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), #334155);
+            color: white;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        header p {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        /* Card Process Container */
+        .process-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        /* Step Badge & Time Indicator */
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .time-badge {
+            background: #eff6ff;
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 13px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid #bfdbfe;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .role-tag {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            color: var(--text-sub);
+        }
+
+        .role-tag.admin {
+            background: #dcfce7;
+            color: var(--accent);
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* List Items Mobile */
+        ol {
+            padding-left: 18px;
+            color: var(--text-main);
+        }
+
+        li {
+            margin-bottom: 10px;
+            line-height: 1.4;
+            font-size: 13px;
+        }
+
+        ul {
+            padding-left: 16px;
+            margin-top: 4px;
+            margin-bottom: 4px;
+            color: var(--text-sub);
+        }
+
+        ul li {
+            margin-bottom: 4px;
+            font-size: 12px;
+        }
+
+        /* Table Area Special Mobile Handling */
+        .table-title {
+            font-size: 12px;
+            font-weight: 700;
+            margin: 12px 0 6px 0;
+            color: var(--text-sub);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .swipe-hint {
+            font-size: 10px;
+            color: #94a3b8;
+            font-weight: normal;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap; /* Mencegah baris patah di layar HP */
+            font-size: 12px;
+        }
+
+        th, td {
+            padding: 8px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        /* Accent Lines per Card */
+        .card.step-1 { border-left: 4px solid var(--secondary); }
+        .card.step-2 { border-left: 4px solid #f59e0b; }
+        .card.step-3 { border-left: 4px solid var(--accent); }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 11px;
+            color: #94a3b8;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SOP Pelaporan Konsinyasi</h1>
+        <p>Alur Kerja Harian Toko & Kantor Pusat</p>
+    </header>
+
+    <div class="process-list">
+
+        <!-- PROSES 1 -->
+        <div class="card step-1">
+            <div class="card-header">
+                <span class="time-badge">⏰ Jam 09.00</span>
+                <span class="role-tag">SPG / SPB</span>
+            </div>
+            
+            <div class="card-title">1. Update Kartu Stok Pagi</div>
+            
+            <ol>
+                <li>
+                    Catat transaksi barang pada <strong>Kartu Stok Manual</strong>:
+                    <ul>
+                        <li><strong>Masuk:</strong> Kiriman gudang pusat, retur customer.</li>
+                        <li><strong>Keluar:</strong> Penjualan, mutasi antar toko.</li>
+                    </ul>
+                </li>
+                <li>Input data kartu stok manual ke <strong>Sistem Kartu Stok Digital</strong>.</li>
+            </ol>
+
+            <div class="table-title">
+                <span>Template Tabel Stok</span>
+                <span class="swipe-hint">Geser kesamping &rarr;</span>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Tgl</th>
+                            <th>Item Type</th>
+                            <th>Masuk</th>
+                            <th>Keluar</th>
+                            <th>Saldo</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>01/10/2026</td>
+                            <td>Kaos Polos (L)</td>
+                            <td>10</td>
+                            <td>0</td>
+                            <td>10</td>
+                            <td>Kiriman Gudang</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>01/10/2026</td>
+                            <td>Kaos Polos (L)</td>
+                            <td>0</td>
+                            <td>2</td>
+                            <td>8</td>
+                            <td>Penjualan Store</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PROSES 2 -->
+        <div class="card step-2">
+            <div class="card-header">
+                <span class="time-badge" style="color:#d97706; background:#fffbeb; border-color:#fde68a;">⏰ Jam 10.00</span>
+                <span class="role-tag">SPG / SPB</span>
+            </div>
+            
+            <div class="card-title">2. Laporan Penjualan Harian</div>
+            
+            <ol>
+                <li>Minta / tarik <strong>Laporan Penjualan by System</strong>.</li>
+                <li>Rekap laporan penjualan harian ke dalam <strong>Log Book</strong>.</li>
+                <li>Input data ke <strong>Laporan Penjualan Digital</strong>.</li>
+            </ol>
+        </div>
+
+        <!-- PROSES 3 -->
+        <div class="card step-3">
+            <div class="card-header">
+                <span class="time-badge" style="color:var(--accent); background:#f0fdf4; border-color:#bbf7d0;">🏢 Office</span>
+                <span class="role-tag admin">Admin Pusat</span>
+            </div>
+            
+            <div class="card-title">3. Konsolidasi Data Laporan</div>
+            
+            <ol>
+                <li>Mengumpulkan seluruh data dari toko.</li>
+                <li>Update <strong>Konsolidasi Data Laporan Penjualan</strong> dari seluruh toko konsinyasi.</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <footer>
+        SOP System Mobile View &bull; Updated
+    </footer>
+
+</body>
+</html>
